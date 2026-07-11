@@ -1,6 +1,8 @@
 import os
 import kagglehub
 import shutil
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW_DATA_PATH = os.path.join(BASE_DIR, 'data', 'raw', 'clothing_review_raw.csv')
 
 def get_raw_data(destination):
     """Get data from Kaggle and save row in data/row folder"""
@@ -10,4 +12,4 @@ def get_raw_data(destination):
     shutil.copy(og_file, destination)
 
 if __name__ == '__main__':
-    get_raw_data('data/raw/clothing_review_raw.csv')
+    get_raw_data(RAW_DATA_PATH)
