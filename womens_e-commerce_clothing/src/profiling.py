@@ -16,6 +16,7 @@ def check_dataset_structure(df):
     df.info()
     print(df.dtypes)
     print(df.shape)
+    
 
 
 def inspect_data(df):
