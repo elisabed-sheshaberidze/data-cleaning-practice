@@ -22,4 +22,3 @@ inspect_data(df)
 
 
 # cd data-cleaning-practice/womens_e-commerce_clothing
-# venv\Scripts\Activate.ps1

@@ -1,5 +1,7 @@
 import os
 import pandas as pd
+import numpy as np
+from math import floor, ceil
 import matplotlib.pyplot as plt
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROCESSED_DATA_PATH = os.path.join(
@@ -8,7 +10,7 @@ FIGURES_DIR = os.path.join(BASE_DIR, 'reports', 'figures')
 
 
 def load_data(df):
-    """Load cleaned data from dataset""" 
+    """Load cleaned data from dataset"""
     return pd.read_csv(df)
 
 
@@ -18,24 +20,107 @@ def age_distribution(df):
     ax.set_title('Age Distribution')
     ax.set_xlabel('Age')
     ax.set_ylabel('Number of Customers')
+    min_age = df['Age'].min()
+    max_age = df['Age'].max()
+    min_boundary = floor(min_age/10) * 10
+    max_boundary = ceil(max_age/10) * 10
+    age_bins = np.arange(min_boundary, max_boundary + 10, 10)
 
-    counts, bins, patches = ax.hist(df['Age'], rwidth=0.9)
+    counts, bins,  patches = ax.hist(df['Age'], bins=age_bins,  rwidth=0.95)
+    ax.set_xticks(age_bins)
     offset = max(counts) * 0.03
-    for x, count, patch in zip(bins[:-1], counts, patches):
-        ax.text(x, count, str(count))
 
+    for count, patch in zip(counts, patches):
         center = patch.get_x() + patch.get_width() / 2
-        ax.vlines(
-            center,
-            count,
-            count + offset,
-            colors="black",
-            linestyles="--",
-            linewidth=1,)
+        ax.vlines(center, count, count + offset,
+                  colors="black", linestyles="--", linewidth=1)
+        ax.text(center, count + offset * 1.2, str(count),
+                ha="center", va="bottom")
 
     fig.savefig(os.path.join(FIGURES_DIR, 'age_distribution.png'))
     plt.show()
 
 
-df = load_data(PROCESSED_DATA_PATH)
-age_distribution(df)
+def rate_distribution(df):
+    """Shows overall distribution of rating. This tells us satisfaction of customers"""
+    fig, ax = plt.subplots()
+    ax.set_title('Rating Distribution')
+    ax.set_xlabel('Ratings')
+    ax.set_ylabel('Number of Customers')
+
+    rating_count = df['Rating'].value_counts().sort_index()
+    bars = ax.bar(rating_count.index, rating_count.values)
+    ax.bar_label(bars)
+    fig.savefig(os.path.join(FIGURES_DIR, 'rating_distribution.png'))
+    plt.show()
+
+
+def recommended_distribution(df):
+    """Show percentage of customers who recommend and who do not"""
+    fig, ax = plt.subplots()
+    ax.set_title('Recommendation Distribution')
+
+    value_counts = df['Recommended IND'].value_counts()
+    swap_with = {0: 'Not Recommended', 1: 'Recommended'}
+    labels = value_counts.index.map(swap_with)
+
+    ax.pie(value_counts.values, labels=labels, autopct='%1.1f%%')
+    fig.savefig(os.path.join(FIGURES_DIR, 'recommended_distribution.png'))
+    plt.show()
+
+
+def review_text_distribution(df):
+    """Displays the percentage of customer who wrote review text and who do not"""
+    fig, ax = plt.subplots()
+    ax.set_title('Has Review Text')
+
+    value_counts = df['has_review_text'].value_counts()
+    swap_with = {False: 'No Review Text', True: 'Has Review Text'}
+    labels = value_counts.index.map(swap_with)
+    ax.pie(value_counts.values, labels=labels, autopct='%1.1f%%')
+    fig.savefig(os.path.join(FIGURES_DIR, 'review_text_distribution.png'))
+    plt.show()
+
+
+def positive_feedback_distribution(df):
+    """Displays positive feedback distribution"""
+    fig, ax = plt.subplots()
+    ax.set_title('Positive feedback ditribution')
+    ax.set_xlabel('Feedback Numeric Range')
+    ax.set_ylabel('Number of Feedback')
+
+    min_feedback = df['Positive Feedback Count'].min()
+    max_feedback = df['Positive Feedback Count'].max()
+    min_boundary = floor(min_feedback/10) * 10
+    max_boundary = ceil(max_feedback/10) * 10
+    feedback_bins = np.arange(min_boundary, max_boundary + 10, 10)
+
+    counts, bins,  patches = ax.hist(
+        df['Age'], bins=feedback_bins,  rwidth=0.95)
+    ax.set_xticks(feedback_bins)
+    offset = max(counts) * 0.03
+
+    for count, patch in zip(counts, patches):
+        center = patch.get_x() + patch.get_width() / 2
+        ax.vlines(center, count, count + offset,
+                  colors="black", linestyles="--", linewidth=1)
+        ax.text(center, count + offset * 1.2, str(count),
+                ha="center", va="bottom")
+
+    fig.savefig(os.path.join(
+        FIGURES_DIR, 'positive_feedback_distribution.png'))
+    plt.show()
+
+
+def review_text_existance(df):
+    """Ignore yet"""
+    pass
+
+
+if __name__ == "__main__":
+    df = load_data(PROCESSED_DATA_PATH)
+    # age_distribution(df)
+    # rate_distribution(df)
+    # recommended_distribution(df)
+    # review_text_distribution(df)
+    positive_feedback_distribution(df)
