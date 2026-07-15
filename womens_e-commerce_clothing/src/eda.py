@@ -31,6 +31,7 @@ def age_distribution(df):
     offset = max(counts) * 0.03
 
     for count, patch in zip(counts, patches):
+        count = int(count)
         center = patch.get_x() + patch.get_width() / 2
         ax.vlines(center, count, count + offset,
                   colors="black", linestyles="--", linewidth=1)
@@ -96,11 +97,12 @@ def positive_feedback_distribution(df):
     feedback_bins = np.arange(min_boundary, max_boundary + 10, 10)
 
     counts, bins,  patches = ax.hist(
-        df['Age'], bins=feedback_bins,  rwidth=0.95)
+        df['Positive Feedback Count'], bins=feedback_bins,  rwidth=0.95)
     ax.set_xticks(feedback_bins)
     offset = max(counts) * 0.03
 
     for count, patch in zip(counts, patches):
+        count = int(count)
         center = patch.get_x() + patch.get_width() / 2
         ax.vlines(center, count, count + offset,
                   colors="black", linestyles="--", linewidth=1)
@@ -112,15 +114,42 @@ def positive_feedback_distribution(df):
     plt.show()
 
 
-def review_text_existance(df):
-    """Ignore yet"""
-    pass
+def department_review_text_count(df):
+    """Shows how many reviews exist per department"""
+    fig, ax = plt.subplots()
+    ax.set_title('Department Name Review Text Count')
+    ax.set_xlabel('Departments')
+    ax.set_ylabel('Number of Rating')
+    df_with_text = df[df['has_review_text']]
+    value_count = df_with_text['Department Name'].value_counts()
+    bars = ax.bar(value_count.index, value_count.values)
+    ax.bar_label(bars)
+
+    fig.savefig(os.path.join(FIGURES_DIR, 'review_count_per_department.png'))
+    plt.show()
+
+
+def class_review_text_count(df):
+    """Shows how many reviews exist per class"""
+    fig, ax = plt.subplots()
+    ax.set_title('Class Name Review Text Count')
+    ax.set_xlabel('Number of Rating')
+    ax.set_ylabel('Classes')
+    df_with_text = df[df['has_review_text']]
+    value_count = df_with_text['Class Name'].value_counts()
+    bars = ax.barh(value_count.index, value_count.values)
+    ax.bar_label(bars)
+
+    fig.savefig(os.path.join(FIGURES_DIR, 'review_count_per_class.png'))
+    plt.show()
 
 
 if __name__ == "__main__":
     df = load_data(PROCESSED_DATA_PATH)
     # age_distribution(df)
-    # rate_distribution(df)
+    rate_distribution(df)
     # recommended_distribution(df)
     # review_text_distribution(df)
-    positive_feedback_distribution(df)
+    # positive_feedback_distribution(df)
+    # department_review_text_count(df)
+    # class_review_text_count(df)
