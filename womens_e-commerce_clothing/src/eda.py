@@ -144,7 +144,6 @@ def class_review_text_count(df):
     plt.show()
 
 
-# - Does the absence of review text indicate non-recommendation?
 def missing_review_text_and_not_reccomendation(df):
     """Shows correlation between the absence of review text and non-recommendation"""
     table = pd.crosstab(df['has_review_text'],
@@ -158,20 +157,31 @@ def missing_review_text_and_not_reccomendation(df):
     plt.xlabel('Percentage')
     plt.title('Recommendation Rate by Presence of Review Text')
     plt.legend(title='Recommended', labels=['Not Recommended', 'Recommended'])
-    plt.savefig(os.path.join(FIGURES_DIR, 'missing_review_text_and_not_reccomendation.png'))
+    plt.savefig(os.path.join(
+        FIGURES_DIR, 'missing_review_text_and_not_reccomendation.png'))
     plt.show()
 
 
-
-def missing_review_text_and_not_reccomendation2(df):
-    """Shows correlation between the absence of review text and non-recommendation"""
-    pass
-
-
-# # - Does the length of the review text determine the outcome (recommend vs. not recommend)?
-# def review_text_length_and_recommendation(df):
-#     """Shows correlation between the length of the review text determine the outcome (recommend vs. not recommend)"""
-#     pass
+def review_text_length_and_recommendation(df):
+    """Shows correlation between the length of the review text determine the outcome (recommend vs. not recommend)"""
+    df = df.copy()
+    df['review_text_count'] = df['Review Text'].str.len()
+    df['length_category'] = pd.cut(df['review_text_count'],
+                                   bins=[-1, 190, 450, float('inf')],
+                                   labels=['short', 'medium', 'long'])
+    table = pd.crosstab(df['length_category'],
+                        df['Recommended IND'], normalize='index') * 100
+    table = table.rename(columns={0: 'Not Recommended', 1: 'Recommended'})
+    ax = table.plot(kind='barh', stacked=True)
+    print(table)
+    for percentage in ax.containers:
+        ax.bar_label(percentage, fmt='%.1f%%', label_type='center')
+    plt.xlabel('Percentage')
+    plt.ylabel('Review Text Length')
+    plt.title('Recommendation Rate by length of Review Text')
+    plt.savefig(os.path.join(
+        FIGURES_DIR, 'review_text_length_and_recommendation.png'))
+    plt.show()
 
 
 if __name__ == "__main__":
@@ -183,5 +193,5 @@ if __name__ == "__main__":
     # positive_feedback_distribution(df)
     # department_review_text_count(df)
     # class_review_text_count(df)
-    missing_review_text_and_not_reccomendation(df)
+    # missing_review_text_and_not_reccomendation(df)
     # review_text_length_and_recommendation(df)
