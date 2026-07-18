@@ -144,12 +144,44 @@ def class_review_text_count(df):
     plt.show()
 
 
+# - Does the absence of review text indicate non-recommendation?
+def missing_review_text_and_not_reccomendation(df):
+    """Shows correlation between the absence of review text and non-recommendation"""
+    table = pd.crosstab(df['has_review_text'],
+                        df['Recommended IND'], normalize='index') * 100
+    table = table.rename(
+        index={True: 'Has Review Text', False: 'No Review Text'})
+    ax = table.plot(kind='barh', stacked=True)
+    for percentage in ax.containers:
+        ax.bar_label(percentage, fmt='%.1f%%', label_type='center')
+    plt.ylabel('Has Review Text')
+    plt.xlabel('Percentage')
+    plt.title('Recommendation Rate by Presence of Review Text')
+    plt.legend(title='Recommended', labels=['Not Recommended', 'Recommended'])
+    plt.savefig(os.path.join(FIGURES_DIR, 'missing_review_text_and_not_reccomendation.png'))
+    plt.show()
+
+
+
+def missing_review_text_and_not_reccomendation2(df):
+    """Shows correlation between the absence of review text and non-recommendation"""
+    pass
+
+
+# # - Does the length of the review text determine the outcome (recommend vs. not recommend)?
+# def review_text_length_and_recommendation(df):
+#     """Shows correlation between the length of the review text determine the outcome (recommend vs. not recommend)"""
+#     pass
+
+
 if __name__ == "__main__":
     df = load_data(PROCESSED_DATA_PATH)
     # age_distribution(df)
-    rate_distribution(df)
+    # rate_distribution(df)
     # recommended_distribution(df)
     # review_text_distribution(df)
     # positive_feedback_distribution(df)
     # department_review_text_count(df)
     # class_review_text_count(df)
+    missing_review_text_and_not_reccomendation(df)
+    # review_text_length_and_recommendation(df)
