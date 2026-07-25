@@ -1,0 +1,1 @@
+Messy Retail Fashion Data designed for end-to-end retail fashion analytics practice
