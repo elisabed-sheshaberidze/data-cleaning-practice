@@ -14,11 +14,10 @@ get_raw_data(RAW_DATA_PATH)
 df = load_data(PROCESSED_DATA_PATH)
 
 
-# df = clean_data(df)
-# df.to_csv(PROCESSED_DATA_PATH, index=False)
+df = clean_data(df)
+df.to_csv(PROCESSED_DATA_PATH, index=False)
 
 check_dataset_structure(df)
 inspect_data(df)
 
 
-# cd data-cleaning-practice/womens_e-commerce_clothing

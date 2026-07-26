@@ -5,6 +5,5 @@ A collection of data cleaning, exploratory data analysis (EDA), and AI-integrati
 All datasets are sourced from Kaggle.
 
 Projects
-
-> Women's E-Commerce Clothing Reviews
 > Messy Retail Fashion Data
+> Women's E-Commerce Clothing Reviews
